@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>공동주택 선거관리업무 카드뉴스</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
+    background: #0f172a;
+    color: #1e293b;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+  }
+  .viewer {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    aspect-ratio: 4 / 5;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .slide {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    padding: 32px 28px 24px 28px;
+    animation: fadeIn 0.3s ease;
+  }
+  .slide.active { display: flex; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Cover Slide */
+  .slide.cover {
+    background: linear-gradient(145deg, #1e3a8a 0%, #2563eb 60%, #0d9488 100%);
+    color: #fff;
+    text-align: center;
+    justify-content: center;
+    gap: 20px;
+  }
+  .cover-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .cover h1 {
+    font-size: 32px;
+    line-height: 1.3;
+    font-weight: 800;
+  }
+  .cover p {
+    font-size: 15px;
+    opacity: 0.9;
+    line-height: 1.6;
+  }
+
+  /* Card Header */
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .tag {
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 5px 12px;
+    border-radius: 14px;
+  }
+  .page-num {
+    font-size: 13px;
+    font-weight: 700;
+    color: #64748b;
+  }
+  .card-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.3;
+    margin-bottom: 14px;
+  }
+  .card-title span { color: #2563eb; }
+
+  /* Content Boxes */
+  .box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+  .box-blue { background: #eff6ff; border-color: #bfdbfe; }
+  .box-teal { background: #f0fdfa; border-color: #99f6e4; }
+  .box-rose { background: #fff1f2; border-color: #fecdd3; }
+  .box-amber { background: #fffbeb; border-color: #fde68a; }
+  .box h3 {
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    color: #0f172a;
+  }
+  .box p, .box li {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #334155;
+  }
+  .box ul { padding-left: 18px; }
+  .stat-big {
+    font-size: 36px;
+    font-weight: 800;
+    color: #1d4ed8;
+  }
+
+  /* Controls */
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 560px;
+    margin-top: 16px;
+    color: #fff;
+  }
+  .btn {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn:hover { background: #1d4ed8; }
+  .btn:disabled { background: #475569; cursor: not-allowed; }
+  .dots {
+    display: flex;
+    gap: 8px;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #475569;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .dot.active {
+    background: #38bdf8;
+    transform: scale(1.25);
+  }
+</style>
+</head>
+<body>
+
+<div class="viewer">
+  <!-- Slide 1: Cover -->
+  <div class="slide cover active">
+    <div><span class="cover-badge">국토교통부 · 중앙공동주택관리지원센터</span></div>
+    <h1>공동주택 선거관리업무<br>핵심 가이드</h1>
+    <p>입주자대표회의부터 아파트e투표까지<br>우리 아파트 선거, 한눈에 쉽게 알아보기!</p>
+    <div style="margin-top:16px; font-size:13px; opacity:0.8;">▶ 아래 '다음' 버튼 또는 키보드 방향키(→)를 눌러주세요</div>
+  </div>
+
+  <!-- Slide 2: 총설 -->
+  <div class="slide">
+    <div>
+      <div class="card-top"><span class="tag">01. 공동주택과 입대의</span><span class="page-num">2 / 8</span></div>
+      <div class="card-title">국민의 <span>77.8%</span>가 사는<br>공동주택, 누가 관리할까요?</div>
+      <div class="box box-blue" style="text-align:center;">
+        <div class="stat-big">77.8%</div>
+        <p>우리나라 총 주택 1,852만 호 중 <strong>1,441만 호가 공동주택</strong><br>(아파트 1,166만 · 다세대 223만 · 연립 52만 호)</p>
+      </div>
+      <div class="box">
+        <h3>🏢 입주자대표회의란?</h3>
+        <p>공동주택 관리의 주요사항을 결정하는 <strong>자치 의결기구</strong>입니다. (4명 이상의 동별 대표자로 구성)</p>
+      </div>
+      <div class="box box-teal">
+        <h3>👥 입주자 vs 사용자</h3>
+        <ul>
+          <li><strong>입주자</strong>: 소유자 또는 대리하는 배우자·직계존비속</li>
+          <li><strong>사용자</strong>: 임차하여 사용하는 사람 (실거주 시 선거권 보유)</li>
+        </ul>
+      </div>
+    </div>
+    <div style="font-size:11.5px; color:#64748b; text-align:right;">공동주택관리법 제2조 · 제14조</div>
+  </div>
+
+  <!-- Slide 3: 선거관리위원회 -->
+  <div class="slide">
+    <div>
+      <div class="card-top"><span class="tag">02. 선거관리위원회</span><span class="page-num">3 / 8</span></div>
+      <div class="card-title">공정한 선거의 파수꾼,<br><span>선거관리위원회</span> 구성</div>
+      <div class="box box-blue">
+        <h3>👥 단지 규모별 구성 인원</h3>
+        <ul>
+          <li><strong>500세대 이상</strong>: <strong>5명 ~ 9명</strong> (관할 선관위 직원 1명 위촉 가능)</li>
+          <li><strong>500세대 미만</strong>: <strong>3명 ~ 9명</strong> (위원장은 위원 중 호선)</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>⚖️ 주요 업무 및 의사결정</h3>
+        <ul>
+          <li>동별 대표자 및 임원 선출·해임 선거관리</li>
+          <li>후보자 결격사유 및 <strong>범죄경력 조회</strong> (경찰서장 요청)</li>
+          <li>구성원(정원) <strong>과반수 찬성</strong>으로 의결</li>
+        </ul>
+      </div>
+      <div class="box box-rose">
+        <h3>🚫 부정행위 절대 금지</h3>
+        <p>재물·재산상 이익 취득·제공 시 <strong>2년 이하 징역 또는 2천만원 이하 벌금</strong></p>
+      </div>
+    </div>
+    <div style="font-size:11.5px; color:#64748b; text-align:right;">공동주택관리법 제15조 · 제16조 · 제98조</div>
+  </div>
+
+  <!-- Slide 4: 동별 대표자 자격 -->
+  <div class="slide">
+    <div>
+      <div class="card-top"><span class="tag">03. 동별 대표자 자격</span><span class="page-num">4 / 8</span></div>
+      <div class="card-title">우리 동 대표자,<br><span>누가</span> 될 수 있나요?</div>
+      <div class="box box-blue">
+        <h3>✅ 필수 자격요건 (서류 제출 마감일 기준)</h3>
+        <ul>
+          <li>해당 단지 내 주민등록 후 계속 <strong>6개월 이상 거주</strong></li>
+          <li>해당 선거구에 주민등록 후 거주하는 <strong>입주자</strong></li>
+        </ul>
+      </div>
+      <div class="box box-teal">
+        <h3>🙋‍♂️ 세입자(사용자)도 출마 가능할까?</h3>
+        <p><strong>2회 선출공고</strong>에도 입주자 후보가 없는 선거구에서는 <strong>사용자도 출마 가능</strong>합니다.<br><em>(단, 입주자 후보가 나타나면 사용자는 후보 자격 상실)</em></p>
+      </div>
+      <div class="box">
+        <h3>🗳️ 선출 방법 (선거구별 1명)</h3>
+        <ul>
+          <li><strong>후보 2명 이상</strong>: 전체 입주자등 과반수 투표 + <strong>최다득표자</strong></li>
+          <li><strong>후보 1명</strong>: 전체 입주자등 과반수 투표 + <strong>투표자 과반수 찬성</strong></li>
+        </ul>
+      </div>
+    </div>
+    <div style="font-size:11.5px; color:#64748b; text-align:right;">공동주택관리법 제14조 / 영 제11조</div>
+  </div>
+
+  <!-- Slide 5: 결격사유 & 중임제한 -->
+  <div class="slide">
+    <div>
+      <div class="card-top"><span class="tag">04. 결격사유 · 중임제한</span><span class="page-num">5 / 8</span></div>
+      <div class="card-title">이것만은 꼭 확인!<br><span>결격사유</span>와 중임제한</div>
+      <div class="box box-rose">
+        <h3>🚫 주요 결격사유 (해당 시 당연퇴임)</h3>
+        <ul>
+          <li>관련 6개 법률 위반 <strong>실형·벌금형(2년↓)</strong>, 집행유예 중</li>
+          <li>선관위 위원(사퇴·해임 후 남은 임기 중 포함)</li>
+          <li><strong>관리주체 소속 임직원</strong> 및 용역·사업자 소속 임원</li>
+          <li>동별 대표자 <strong>사퇴 후 1년</strong> / <strong>해임 후 2년</strong> 미경과</li>
+          <li>관리비 등을 <strong>최근 3개월 이상 연속 체납</strong>한 사람</li>
+        </ul>
+      </div>
+      <div class="box box-amber">
+        <h3>⏳ 임기 2년 &amp; 1회만 중임 가능</h3>
+        <p>부부가 각각 1회씩 역임한 경우도 <strong>중임(2회)에 해당</strong>! (보궐 6개월 미만 제외, 2회 공고 후 미선출 시 예외 허용)</p>
+      </div>
+    </div>
+    <div style="font-size:11.5px; color:#64748b; text-align:right;">공동주택관리법 제14조 제4항 · 영 제13조</div>
+  </div>
+
+  <!-- Slide 6: 임원 선출·해임 -->
+  <div class="slide">
+    <div>
+      <div class="card-top"><span class="tag">05. 입대의 임원</span><span class="page-num">6 / 8</span></div>
+      <div class="card-title">회장·감사·이사<br><span>어떻게</span> 뽑고 해임하나요?</div>
+      <div class="box box-blue">
+        <h3>👑 회장(1명) · 감사(2명 이상) — 원칙적 직선제</h3>
+        <p>2021.10.19. 시행령 개정으로 <strong>500세대 미만도 원칙적으로 전체 입주자등 직선</strong>!<br>👉 전체 입주자등 <strong>1/10 이상 투표</strong> + 최다득표(1명 시 과반수)</p>
+      </div>
+      <div class="box">
+        <h3>📋 이사(1명 이상) — 간선제</h3>
+        <p>입주자대표회의 <strong>구성원 과반수 찬성</strong>으로 선출 (동점 시 추첨)</p>
+      </div>
+      <div class="box box-rose">
+        <h3>🛑 임원의 해임</h3>
+        <p>직선 회장·감사는 전체 입주자등 <strong>1/10 이상 투표 + 투표자 과반수 찬성</strong>, 이사는 관리규약 절차에 따라 해임</p>
+      </div>
+    </div>
+    <div style="font-size:11.5px; color:#64748b; text-align:right;">시행령 제12조 · 제13조 (2021.10.19. 개정)</div>
+  </div>
+
+  <!-- Slide 7: 관리규약 제·개정 -->
+  <div class="slide">
+    <div>
+      <div class="card-top"><span class="tag">06. 관리규약 제·개정</span><span class="page-num">7 / 8</span></div>
+      <div class="card-title">우리 아파트의 헌법,<br><span>관리규약</span> 제·개정 절차</div>
+      <div class="box box-blue">
+        <h3>1️⃣ 제안</h3>
+        <p>입주자대표회의 의결 또는 전체 입주자등 <strong>1/10 이상</strong> 제안</p>
+      </div>
+      <div class="box">
+        <h3>2️⃣ 공고 및 통지 → 3️⃣ 과반수 찬성</h3>
+        <p>홈페이지·게시판 공고 및 개별통지 후 <strong>전체 입주자등 과반수 찬성</strong>으로 결정</p>
+      </div>
+      <div class="box box-amber">
+        <h3>4️⃣ 30일 이내 지자체 신고</h3>
+        <p>제·개정일로부터 <strong>30일 이내</strong> 시장·군수·구청장에게 신고<br><em>(미신고 시 500만원 이하 과태료 부과)</em></p>
+      </div>
+    </div>
+    <div style="font-size:11.5px; color:#64748b; text-align:right;">공동주택관리법 제18조 · 제19조 · 제102조</div>
+  </div>
+
+  <!-- Slide 8: 아파트e투표 -->
+  <div class="slide">
+    <div>
+      <div class="card-top"><span class="tag">07. 아파트e투표</span><span class="page-num">8 / 8</span></div>
+      <div class="card-title">손안의 투표소,<br><span>아파트e투표</span> 이용 가이드</div>
+      <div class="box box-blue">
+        <h3>📱 전자투표 우선 이용 노력</h3>
+        <p>선거뿐만 아니라 <strong>관리규약 개정 등 서면동의</strong>도 전자투표 가능! (종이투표와 병행 가능, 매 투표 시 본인확인 필수)</p>
+      </div>
+      <div class="box box-teal">
+        <h3>📅 아파트e투표 (e-vote.lh.or.kr) 주요 기한</h3>
+        <ul>
+          <li><strong>이용신청</strong>: 투표시작 10일 전 (최소 3일 전)</li>
+          <li><strong>명부등록</strong>: 투표시작 5일 전 (최소 1일 전 15시)</li>
+          <li><strong>수수료 납부</strong>: 투표시작 3일 전 (최소 1일 전 17시)</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>🛡️ 7대 원칙</h3>
+        <p>정확성 · 확인성 · 완전성 · 단일성 · 합법성 · 기밀성 · 공정성</p>
+      </div>
+    </div>
+    <div style="font-size:11.5px; color:#64748b; text-align:right;">공동주택관리법 제22조 / 영 제22조</div>
+  </div>
+</div>
+
+<div class="controls">
+  <button class="btn" id="prevBtn" onclick="changeSlide(-1)">◀ 이전</button>
+  <div class="dots" id="dots"></div>
+  <button class="btn" id="nextBtn" onclick="changeSlide(1)">다음 ▶</button>
+</div>
+
+<script>
+  let current = 0;
+  const slides = document.querySelectorAll('.slide');
+  const dotsContainer = document.getElementById('dots');
+
+  slides.forEach((_, idx) => {
+    const dot = document.createElement('div');
+    dot.className = 'dot' + (idx === 0 ? ' active' : '');
+    dot.onclick = () => goToSlide(idx);
+    dotsContainer.appendChild(dot);
+  });
+
+  function updateUI() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+    document.getElementById('prevBtn').disabled = current === 0;
+    document.getElementById('nextBtn').disabled = current === slides.length - 1;
+  }
+
+  function changeSlide(dir) {
+    current = Math.max(0, Math.min(slides.length - 1, current + dir));
+    updateUI();
+  }
+
+  function goToSlide(idx) {
+    current = idx;
+    updateUI();
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') changeSlide(1);
+    if (e.key === 'ArrowLeft') changeSlide(-1);
+  });
+
+  updateUI();
+</script>
+</body>
+</html>

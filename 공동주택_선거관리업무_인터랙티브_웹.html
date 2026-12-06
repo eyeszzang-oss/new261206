@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>공동주택 선거관리업무 인터랙티브 포털</title>
+  <style>
+    :root {
+      --purple: #7c4dff;
+      --dark-purple: #5e35b1;
+      --green: #7cb342;
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --soft-purple: #f3efff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, var(--dark-purple), var(--purple));
+      color: #fff;
+      padding: 28px 24px;
+      box-shadow: 0 4px 16px rgba(94, 53, 177, 0.2);
+    }
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .header-title h1 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .header-title p {
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .btn-download {
+      background: var(--green);
+      color: #fff;
+    }
+    .btn-outline {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+
+    main {
+      padding: 24px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--purple);
+      color: #fff;
+      border-color: var(--purple);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    }
+    .card h2 {
+      font-size: 1.15rem;
+      color: var(--dark-purple);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--soft-purple);
+      color: var(--dark-purple);
+    }
+    .badge-green {
+      background: #eef7e3;
+      color: #4b7a1f;
+    }
+
+    video {
+      width: 100%;
+      border-radius: 12px;
+      background: #000;
+      margin-top: 8px;
+      max-height: 360px;
+    }
+    .pdf-frame {
+      width: 100%;
+      height: 680px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    /* Interactive D-Day Calculator */
+    .calc-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 16px;
+      padding: 14px;
+      background: var(--soft-purple);
+      border-radius: 12px;
+    }
+    .calc-box input[type="date"] {
+      padding: 8px 12px;
+      border: 1px solid #c4b5fd;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    .timeline-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+    .timeline-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+    }
+    .timeline-item strong { color: var(--dark-purple); }
+    .date-tag {
+      font-weight: 700;
+      color: var(--green);
+      font-size: 0.92rem;
+    }
+
+    /* Checklist */
+    .checklist {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+    .checklist li label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .checklist input[type="checkbox"]:checked + span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-top">
+      <div class="header-title">
+        <h1>공동주택 선거관리업무 인터랙티브 포털</h1>
+        <p>시각화 요약 보고서 PDF 다운로드 및 홍보·안내 영상(MP4) 통합 뷰어</p>
+      </div>
+      <div class="btn-group">
+        <a class="btn btn-download" href="공동주택_선거관리업무_요약_보고서.pdf" download="공동주택_선거관리업무_요약_보고서.pdf">
+          ⬇ 시각화 요약 PDF 다운로드
+        </a>
+        <a class="btn btn-outline" href="공동주택_선거홍보_포스터.pdf" download="공동주택_선거홍보_포스터.pdf">
+          ⬇ 선거홍보 포스터 PDF
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab('media', this)">🎬 영상 재생 &amp; 요약</button>
+      <button class="tab-btn" onclick="openTab('pdf', this)">📄 시각화 요약 PDF 보기</button>
+      <button class="tab-btn" onclick="openTab('schedule', this)">📅 D-Day 법정기한 계산기</button>
+    </div>
+
+    <!-- Tab 1: Video Playback & Quick Summary -->
+    <section id="tab-media" class="tab-panel active">
+      <div class="grid-2">
+        <div class="card">
+          <h2><span class="badge">MP4</span> 선거관리업무 모션그래픽</h2>
+          <p style="font-size:0.9rem; color:var(--muted);">파일: <code>공동주택_선거관리업무_모션그래픽.mp4</code></p>
+          <video controls preload="metadata">
+            <source src="공동주택_선거관리업무_모션그래픽.mp4" type="video/mp4" />
+            브라우저가 MP4 비디오 재생을 지원하지 않습니다.
+          </video>
+        </div>
+
+        <div class="card">
+          <h2><span class="badge badge-green">MP4</span> 공동주택 홍보용 카드뉴스 영상</h2>
+          <p style="font-size:0.9rem; color:var(--muted);">파일: <code>공동주택_홍보용_카드뉴스1.mp4</code></p>
+          <video controls preload="metadata">
+            <source src="공동주택_홍보용_카드뉴스1.mp4" type="video/mp4" />
+            브라우저가 MP4 비디오 재생을 지원하지 않습니다.
+          </video>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px;">
+        <h2>✅ 실무자 핵심 점검 체크리스트</h2>
+        <ul class="checklist">
+          <li><label><input type="checkbox" /> <span><strong>D-60일</strong> 동별 대표자 선출공고 및 선거구별 세대수 확인</span></label></li>
+          <li><label><input type="checkbox" /> <span><strong>D-13일</strong> 선거인명부 작성 및 열람·이의신청 기간 안내</span></label></li>
+          <li><label><input type="checkbox" /> <span><strong>개인정보 보호</strong> 공고문·명부 내 주민등록번호 등 민감정보 마스킹 처리</span></label></li>
+          <li><label><input type="checkbox" /> <span><strong>선거 종료 후 30일 이내</strong> 관리규약 및 선출 결과 지자체 신고</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Tab 2: PDF Viewer -->
+    <section id="tab-pdf" class="tab-panel">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <h2 style="margin-bottom:0;">📄 공동주택 선거관리업무 요약 보고서 (PDF)</h2>
+          <a class="btn btn-download" href="공동주택_선거관리업무_요약_보고서.pdf" download="공동주택_선거관리업무_요약_보고서.pdf">
+            ⬇ PDF 파일 다운로드
+          </a>
+        </div>
+        <iframe class="pdf-frame" src="공동주택_선거관리업무_요약_보고서.pdf" title="공동주택 선거관리업무 요약 보고서 PDF"></iframe>
+      </div>
+    </section>
+
+    <!-- Tab 3: Interactive D-Day Calculator -->
+    <section id="tab-schedule" class="tab-panel">
+      <div class="card">
+        <h2>📅 우리 단지 선거일(D-Day) 기준 법정기한 자동 계산기</h2>
+        <div class="calc-box">
+          <label for="ddayInput"><strong>선거일(투표일) 선택:</strong></label>
+          <input type="date" id="ddayInput" onchange="calcSchedule()" />
+          <span style="font-size:0.88rem; color:var(--muted);">날짜를 선택하면 주요 법정 기한이 자동 계산됩니다.</span>
+        </div>
+        <ul class="timeline-list" id="scheduleList"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    공동주택 선거관리업무 자동화 교육 산출물 · 로컬 폴더 내 PDF/MP4 파일과 연동됩니다.
+  </footer>
+
+  <script>
+    function openTab(tabId, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    const milestones = [
+      { offset: -60, label: 'D-60일 | 동별 대표자 선출공고 (임기만료 60일 전까지)' },
+      { offset: -13, label: 'D-13일 | 선거인명부 작성 및 열람 공고' },
+      { offset: 0,   label: 'D-Day  | 동별 대표자 선거일 (투·개표 진행)' },
+      { offset: 15,  label: "D'+15일 | 당선인 공고 및 선거결과 보고·정산" },
+      { offset: 30,  label: "D'+30일 | 관리규약 제·개정 및 선출결과 지자체 신고" }
+    ];
+
+    function formatDate(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function calcSchedule() {
+      const val = document.getElementById('ddayInput').value;
+      const list = document.getElementById('scheduleList');
+      if (!val) return;
+      const base = new Date(val + 'T00:00:00');
+      list.innerHTML = milestones.map(item => {
+        const dt = new Date(base);
+        dt.setDate(dt.getDate() + item.offset);
+        return `<li class="timeline-item"><strong>${item.label}</strong><span class="date-tag">${formatDate(dt)}</span></li>`;
+      }).join('');
+    }
+
+    // Initialize with today's date + 60 days
+    const initDate = new Date();
+    initDate.setDate(initDate.getDate() + 60);
+    document.getElementById('ddayInput').value = formatDate(initDate);
+    calcSchedule();
+  </script>
+</body>
+</html>
